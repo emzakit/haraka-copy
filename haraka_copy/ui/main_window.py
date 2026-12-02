@@ -45,7 +45,7 @@ from ..notifications import send_macos_notification
 from .activity_sidebar import ActivitySidebar
 from .config_panel import ConfigWorkspace
 from .preview_dialog import DryRunPreviewDialog
-from .theme import build_stylesheet
+from .theme import build_palette, build_stylesheet
 from .workers import DryRunWorker, TransferWorker
 
 
@@ -118,6 +118,11 @@ class MainWindow(QMainWindow):
         else:
             dark_mode = bool(force_dark)
         self._dark_mode = dark_mode
+        palette = build_palette(dark_mode)
+        self.setPalette(palette)
+        app = QApplication.instance()
+        if app is not None:
+            app.setPalette(palette)
         self.setStyleSheet(build_stylesheet(dark_mode))
         if hasattr(self, "theme_toggle_btn"):
             self.theme_toggle_btn.setText("☀" if dark_mode else "☾")

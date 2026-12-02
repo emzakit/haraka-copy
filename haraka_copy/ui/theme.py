@@ -2,9 +2,50 @@
 
 from __future__ import annotations
 
+from PyQt6.QtGui import QColor, QPalette
+
+
+def build_palette(dark_mode: bool) -> QPalette:
+    """Build a matching QPalette so native widgets, checkboxes, and placeholders never go black-on-dark."""
+    palette = QPalette()
+    if dark_mode:
+        bg = QColor("#16151d")
+        base = QColor("#2b2936")
+        card = QColor("#22212c")
+        text = QColor("#f5f3ff")
+        muted = QColor("#9a94b5")
+        disabled = QColor("#7d7796")
+        accent = QColor("#6366f1")
+    else:
+        bg = QColor("#f7f5fc")
+        base = QColor("#ffffff")
+        card = QColor("#f5f3fa")
+        text = QColor("#1e1b2e")
+        muted = QColor("#635d7a")
+        disabled = QColor("#8f89a6")
+        accent = QColor("#6366f1")
+
+    palette.setColor(QPalette.ColorRole.Window, bg)
+    palette.setColor(QPalette.ColorRole.WindowText, text)
+    palette.setColor(QPalette.ColorRole.Base, base)
+    palette.setColor(QPalette.ColorRole.AlternateBase, card)
+    palette.setColor(QPalette.ColorRole.ToolTipBase, card)
+    palette.setColor(QPalette.ColorRole.ToolTipText, text)
+    palette.setColor(QPalette.ColorRole.Text, text)
+    palette.setColor(QPalette.ColorRole.PlaceholderText, muted)
+    palette.setColor(QPalette.ColorRole.Button, card)
+    palette.setColor(QPalette.ColorRole.ButtonText, text)
+    palette.setColor(QPalette.ColorRole.Highlight, accent)
+    palette.setColor(QPalette.ColorRole.HighlightedText, QColor("#ffffff"))
+
+    palette.setColor(QPalette.ColorGroup.Disabled, QPalette.ColorRole.WindowText, disabled)
+    palette.setColor(QPalette.ColorGroup.Disabled, QPalette.ColorRole.Text, disabled)
+    palette.setColor(QPalette.ColorGroup.Disabled, QPalette.ColorRole.ButtonText, disabled)
+    return palette
+
 
 def build_stylesheet(dark_mode: bool) -> str:
-    """Return a vibrant, joyful macOS stylesheet with crisp readability in Light & Dark Mode."""
+    """Return a vibrant, joyful macOS stylesheet with guaranteed contrast in Light & Dark Mode."""
     if dark_mode:
         chrome_bg = "#1e1d26"
         left_bg = "#16151d"
@@ -12,9 +53,10 @@ def build_stylesheet(dark_mode: bool) -> str:
         card_bg = "#22212c"
         header_hover = "#2c2a38"
         sub_bg = "#2b2936"
-        border = "#383548"
+        border = "#3a374c"
         text = "#f5f3ff"
-        muted = "#a39eb8"
+        muted = "#b0aac8"
+        disabled_text = "#7d7796"
         accent = "#818cf8"
         accent_tint = "#262344"
         accent_border = "#6366f1"
@@ -33,9 +75,11 @@ def build_stylesheet(dark_mode: bool) -> str:
         pill_border = "#4c3f7a"
         swap_bg = "#2f2744"
         swap_text = "#f472b6"
-        preview_bg = "#1e293b"
-        preview_border = "#334155"
+        preview_bg = "#172636"
+        preview_border = "#284b63"
         preview_text = "#7dd3fc"
+        scroll_handle = "#46425c"
+        scroll_handle_hover = "#6366f1"
     else:
         chrome_bg = "#ffffff"
         left_bg = "#f7f5fc"
@@ -45,7 +89,8 @@ def build_stylesheet(dark_mode: bool) -> str:
         sub_bg = "#f5f3fa"
         border = "#e3ddf0"
         text = "#1e1b2e"
-        muted = "#6e6885"
+        muted = "#635d7a"
+        disabled_text = "#8f89a6"
         accent = "#6366f1"
         accent_tint = "#eef2ff"
         accent_border = "#6366f1"
@@ -67,12 +112,93 @@ def build_stylesheet(dark_mode: bool) -> str:
         preview_bg = "#ecfeff"
         preview_border = "#a5f3fc"
         preview_text = "#0e7490"
+        scroll_handle = "#cfc7e2"
+        scroll_handle_hover = "#818cf8"
 
     return f"""
+    QWidget {{
+        color: {text};
+        font-size: 12px;
+    }}
     QMainWindow, QWidget#CentralRoot {{
         background-color: {left_bg};
         color: {text};
-        font-size: 12px;
+    }}
+    QDialog {{
+        background-color: {left_bg};
+        color: {text};
+    }}
+    QLabel {{
+        color: {text};
+        background-color: transparent;
+    }}
+    QCheckBox {{
+        color: {text};
+        spacing: 7px;
+        background-color: transparent;
+    }}
+    QCheckBox:disabled {{
+        color: {disabled_text};
+    }}
+    QMenu {{
+        background-color: {card_bg};
+        color: {text};
+        border: 1px solid {border};
+        border-radius: 8px;
+        padding: 4px;
+    }}
+    QMenu::item {{
+        padding: 5px 12px;
+        border-radius: 5px;
+        color: {text};
+    }}
+    QMenu::item:selected {{
+        background-color: {accent_tint};
+        color: {accent};
+    }}
+    QMenu::item:disabled {{
+        color: {disabled_text};
+    }}
+    QComboBox QAbstractItemView {{
+        background-color: {card_bg};
+        color: {text};
+        border: 1px solid {border};
+        selection-background-color: {accent_tint};
+        selection-color: {accent};
+        outline: none;
+    }}
+    QScrollBar:vertical {{
+        background: transparent;
+        width: 8px;
+        margin: 4px 2px 4px 2px;
+    }}
+    QScrollBar::handle:vertical {{
+        background: {scroll_handle};
+        min-height: 28px;
+        border-radius: 4px;
+    }}
+    QScrollBar::handle:vertical:hover {{
+        background: {scroll_handle_hover};
+    }}
+    QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical,
+    QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {{
+        background: none;
+        height: 0px;
+    }}
+    QScrollBar:horizontal {{
+        background: transparent;
+        height: 8px;
+        margin: 2px 4px 2px 4px;
+    }}
+    QScrollBar::handle:horizontal {{
+        background: {scroll_handle};
+        min-width: 28px;
+        border-radius: 4px;
+    }}
+    QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal,
+    QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {{
+        background: none;
+        width: 0px;
     }}
     QFrame#AccentRibbon {{
         background: qlineargradient(
@@ -195,10 +321,13 @@ def build_stylesheet(dark_mode: bool) -> str:
         font-size: 11px;
         color: {muted};
     }}
-    QLabel#SectionSubTitle {{
+    QLabel#SectionSubTitle, QCheckBox#SectionSubTitle {{
         font-size: 12px;
         font-weight: 600;
         color: {text};
+    }}
+    QCheckBox#SectionSubTitle:disabled {{
+        color: {disabled_text};
     }}
     QLabel#MutedHint {{
         font-size: 11px;
@@ -295,6 +424,10 @@ def build_stylesheet(dark_mode: bool) -> str:
         border-radius: 7px;
         padding: 4px 8px;
         selection-background-color: {accent};
+        selection-color: #ffffff;
+    }}
+    QLineEdit:disabled, QComboBox:disabled, QSpinBox:disabled {{
+        color: {muted};
     }}
     QLineEdit:focus, QComboBox:focus, QSpinBox:focus {{
         border: 1.5px solid {accent};
@@ -312,7 +445,7 @@ def build_stylesheet(dark_mode: bool) -> str:
         background-color: {accent_tint};
     }}
     QPushButton:disabled, QToolButton:disabled {{
-        color: {muted};
+        color: {disabled_text};
     }}
     QPushButton#HeaderMiniBtn {{
         padding: 2px 9px;
@@ -363,7 +496,7 @@ def build_stylesheet(dark_mode: bool) -> str:
     QPushButton#PrimaryButton:disabled {{
         background: {bar_bg};
         border: 1px solid {border};
-        color: {muted};
+        color: {disabled_text};
     }}
     QPushButton#PauseButton {{
         background-color: {warn_bg};
@@ -375,7 +508,7 @@ def build_stylesheet(dark_mode: bool) -> str:
     }}
     QPushButton#PauseButton:disabled {{
         background-color: {sub_bg};
-        color: {muted};
+        color: {disabled_text};
         border: 1px solid {border};
     }}
     QPushButton#CancelButton {{
@@ -390,7 +523,7 @@ def build_stylesheet(dark_mode: bool) -> str:
         background-color: {danger_bg};
     }}
     QPushButton#CancelButton:disabled {{
-        color: {muted};
+        color: {disabled_text};
         border-color: {border};
         background-color: {sub_bg};
     }}
