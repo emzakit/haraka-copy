@@ -127,14 +127,11 @@ haraka_copy/
 
 ---
 
-## Running Tests & Regenerating Screenshots
+## Running Tests
 
 ```bash
 # Run unit, real-rsync integration (folder/contents/pause/cancel), and GUI smoke tests
 .venv/bin/pytest -v
-
-# Regenerate README screenshots into assets/
-.venv/bin/python scripts/capture_screenshots.py
 ```
 
 ---
