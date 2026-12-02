@@ -14,6 +14,7 @@
   <img src="https://img.shields.io/badge/Python-3.10%2B-ec4899?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+" />
   <img src="https://img.shields.io/badge/GUI-PyQt6-06b6d4?style=flat-square" alt="PyQt6" />
   <img src="https://img.shields.io/badge/Engine-rsync-10b981?style=flat-square" alt="rsync" />
+  <img src="https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square" alt="MIT License" />
 </p>
 
 ---
@@ -133,5 +134,12 @@ haraka_copy/
 # Run unit, real-rsync integration (folder/contents/pause/cancel), and GUI smoke tests
 .venv/bin/pytest -v
 ```
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE) © 2026 Mundhir Werner.
+
 
 

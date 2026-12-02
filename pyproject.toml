@@ -2,6 +2,9 @@
 name = "haraka-copy"
 version = "1.0.0"
 description = "Haraka Copy — fast, resumable macOS folder copier powered by rsync with a native-feeling PyQt6 GUI"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Mundhir Werner" }]
 requires-python = ">=3.10"
 dependencies = [
     "PyQt6>=6.7.0",
