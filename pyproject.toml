@@ -1,0 +1,26 @@
+[project]
+name = "haraka-copy"
+version = "1.0.0"
+description = "Haraka Copy — fast, resumable macOS folder copier powered by rsync with a native-feeling PyQt6 GUI"
+requires-python = ">=3.10"
+dependencies = [
+    "PyQt6>=6.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+haraka-copy = "haraka_copy.main:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["haraka_copy*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

@@ -1,0 +1,43 @@
+"""Backward-compatibility facade re-exporting the modular haraka_copy.engine package."""
+
+from .engine import (
+    MACOS_JUNK_EXCLUDES,
+    DryRunSummary,
+    ProgressSnapshot,
+    RsyncBinaryInfo,
+    RsyncProgressParser,
+    RsyncRunner,
+    TransferOptions,
+    TransferState,
+    build_rsync_command,
+    compute_destination_preview,
+    detect_rsync_binary,
+    format_bytes,
+    format_command_for_display,
+    format_duration,
+    inspect_rsync_binary,
+    parse_dry_run_output,
+    parse_speed_to_bps,
+    validate_options,
+)
+
+__all__ = [
+    "DryRunSummary",
+    "MACOS_JUNK_EXCLUDES",
+    "ProgressSnapshot",
+    "RsyncBinaryInfo",
+    "RsyncProgressParser",
+    "RsyncRunner",
+    "TransferOptions",
+    "TransferState",
+    "build_rsync_command",
+    "compute_destination_preview",
+    "detect_rsync_binary",
+    "format_bytes",
+    "format_command_for_display",
+    "format_duration",
+    "inspect_rsync_binary",
+    "parse_dry_run_output",
+    "parse_speed_to_bps",
+    "validate_options",
+]
