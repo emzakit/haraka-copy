@@ -134,8 +134,4 @@ haraka_copy/
 .venv/bin/pytest -v
 ```
 
----
 
-<p align="center">
-  Made with ⚡ and <code>rsync</code> for macOS.
-</p>
