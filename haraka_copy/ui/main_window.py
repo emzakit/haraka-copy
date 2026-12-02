@@ -6,7 +6,7 @@ import os
 from typing import Literal, Optional
 
 from PyQt6.QtCore import Qt
-from PyQt6.QtGui import QCloseEvent, QKeySequence, QPalette, QShortcut
+from PyQt6.QtGui import QCloseEvent, QKeySequence, QPalette, QPixmap, QShortcut
 from PyQt6.QtWidgets import (
     QApplication,
     QCheckBox,
@@ -63,6 +63,7 @@ class MainWindow(QMainWindow):
         self.dry_run_worker: Optional[DryRunWorker] = None
         self._rsync_binary: Optional[RsyncBinaryInfo] = None
         self._rsync_error: Optional[str] = None
+        self._dark_mode: bool = False
 
         try:
             self._rsync_binary = detect_rsync_binary()
@@ -108,12 +109,21 @@ class MainWindow(QMainWindow):
     def current_copy_mode(self) -> Literal["folder", "contents"]:
         return self.workspace.current_copy_mode()
 
-    def _apply_theme(self) -> None:
-        app = QApplication.instance()
-        dark_mode = False
-        if app is not None:
-            dark_mode = app.palette().color(QPalette.ColorRole.Window).lightness() < 128
+    def _apply_theme(self, force_dark: Optional[bool] = None) -> None:
+        if force_dark is None:
+            app = QApplication.instance()
+            dark_mode = False
+            if app is not None:
+                dark_mode = app.palette().color(QPalette.ColorRole.Window).lightness() < 128
+        else:
+            dark_mode = bool(force_dark)
+        self._dark_mode = dark_mode
         self.setStyleSheet(build_stylesheet(dark_mode))
+        if hasattr(self, "theme_toggle_btn"):
+            self.theme_toggle_btn.setText("☀" if dark_mode else "☾")
+            self.theme_toggle_btn.setToolTip(
+                "Switch to Light Mode" if dark_mode else "Switch to Dark Mode"
+            )
 
     # ---- Layout Assembly ----
 
@@ -125,6 +135,12 @@ class MainWindow(QMainWindow):
         outer = QVBoxLayout(root)
         outer.setContentsMargins(0, 0, 0, 0)
         outer.setSpacing(0)
+
+        # Vibrant 3px sunset-to-cyan brand ribbon across the very top edge
+        ribbon = QFrame()
+        ribbon.setObjectName("AccentRibbon")
+        ribbon.setFixedHeight(3)
+        outer.addWidget(ribbon)
 
         outer.addWidget(self._build_top_bar())
         outer.addWidget(self._build_splitter(), stretch=1)
@@ -138,6 +154,20 @@ class MainWindow(QMainWindow):
         row = QHBoxLayout(bar)
         row.setContentsMargins(16, 0, 16, 0)
         row.setSpacing(10)
+
+        # Mini Haraka Copy brand icon right in the toolbar
+        from ..main import render_app_icon_image
+
+        icon_lbl = QLabel()
+        icon_pix = QPixmap.fromImage(render_app_icon_image(64)).scaled(
+            26,
+            26,
+            Qt.AspectRatioMode.KeepAspectRatio,
+            Qt.TransformationMode.SmoothTransformation,
+        )
+        icon_lbl.setPixmap(icon_pix)
+        icon_lbl.setFixedSize(26, 26)
+        row.addWidget(icon_lbl, 0, Qt.AlignmentFlag.AlignVCenter)
 
         title_lbl = QLabel(APP_NAME)
         title_lbl.setObjectName("AppTitle")
@@ -170,6 +200,13 @@ class MainWindow(QMainWindow):
         self.del_preset_btn.setToolTip("Delete selected preset")
         self.del_preset_btn.clicked.connect(self._on_delete_preset)
 
+        self.theme_toggle_btn = QToolButton()
+        self.theme_toggle_btn.setText("☀" if self._dark_mode else "☾")
+        self.theme_toggle_btn.setToolTip(
+            "Switch to Light Mode" if self._dark_mode else "Switch to Dark Mode"
+        )
+        self.theme_toggle_btn.clicked.connect(lambda: self._apply_theme(not self._dark_mode))
+
         self.sidebar_toggle_btn = QToolButton()
         self.sidebar_toggle_btn.setObjectName("SidebarToggleBtn")
         self.sidebar_toggle_btn.setText("◫ Activity")
@@ -183,6 +220,7 @@ class MainWindow(QMainWindow):
         row.addWidget(self.save_preset_btn)
         row.addWidget(self.del_preset_btn)
         row.addSpacing(4)
+        row.addWidget(self.theme_toggle_btn)
         row.addWidget(self.sidebar_toggle_btn)
         return bar
 
@@ -243,7 +281,7 @@ class MainWindow(QMainWindow):
         self.pause_btn.setEnabled(False)
         self.pause_btn.clicked.connect(self._on_pause_resume_clicked)
 
-        self.start_btn = QPushButton("Start Copy")
+        self.start_btn = QPushButton("⚡ Start Copy")
         self.start_btn.setObjectName("PrimaryButton")
         self.start_btn.setToolTip("Start rsync copy (⌘↩)")
         self.start_btn.clicked.connect(self._on_start_clicked)

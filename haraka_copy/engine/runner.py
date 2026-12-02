@@ -119,7 +119,7 @@ class RsyncRunner:
                 speed_bps=0.0,
                 elapsed_seconds=self._active_elapsed(),
                 eta_seconds=None,
-                status_message="Paused — click Continue to resume",
+                status_message="Taking a breather — click Continue to resume",
             )
         self._emit_log("Transfer paused.")
         self._emit_progress(snap)
@@ -368,9 +368,9 @@ class RsyncRunner:
             if return_code == 24:
                 note = "Completed (some source files vanished)"
             elif summary.files_to_transfer == 0 and not options.delete_extra:
-                note = "Everything is already up to date!"
+                note = "Already spotless — nothing needed copying!"
             else:
-                note = f"Done — {final_files} file(s), {format_bytes(final_bytes)} in {format_duration(elapsed)}"
+                note = f"Zoomed {final_files} file(s) ({format_bytes(final_bytes)}) in {format_duration(elapsed)}"
             self._emit_log(f"Done! {note}")
             return ProgressSnapshot(
                 state=TransferState.COMPLETED,

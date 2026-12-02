@@ -14,6 +14,7 @@ venv/
 ._*
 *.app/
 
-# Editors / IDEs
+# Backups & Editors / IDEs
+*.bk
 .vscode/
 .idea/

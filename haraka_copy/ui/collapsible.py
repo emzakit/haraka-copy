@@ -41,6 +41,7 @@ class CollapsibleSection(QFrame):
         self,
         title: str,
         expanded: bool = True,
+        accent_color: Optional[str] = None,
         parent: Optional[QWidget] = None,
     ) -> None:
         super().__init__(parent)
@@ -59,12 +60,18 @@ class CollapsibleSection(QFrame):
 
         header_layout = QHBoxLayout(self.header)
         header_layout.setContentsMargins(12, 0, 10, 0)
-        header_layout.setSpacing(8)
+        header_layout.setSpacing(7)
 
         self._chevron = QLabel()
         self._chevron.setObjectName("ChevronLabel")
         self._chevron.setFixedWidth(12)
         header_layout.addWidget(self._chevron)
+
+        if accent_color:
+            dot = QLabel()
+            dot.setObjectName("SectionDot")
+            dot.setStyleSheet(f"background-color: {accent_color}; border-radius: 4px;")
+            header_layout.addWidget(dot, 0, Qt.AlignmentFlag.AlignVCenter)
 
         self._title_lbl = QLabel(title)
         self._title_lbl.setObjectName("SectionTitle")

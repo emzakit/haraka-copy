@@ -63,7 +63,9 @@ class ConfigWorkspace(QScrollArea):
 
         # 1. Folders
         self.folders_section = CollapsibleSection(
-            "Folders", expanded=config.section_expanded("folders")
+            "Folders",
+            expanded=config.section_expanded("folders"),
+            accent_color="#ff3b6b",
         )
         self.folders_widget = UnifiedFoldersWidget()
         self.folders_widget.pathsChanged.connect(self._on_any_change)
@@ -74,7 +76,9 @@ class ConfigWorkspace(QScrollArea):
 
         # 2. Copy Mode
         self.copy_mode_section = CollapsibleSection(
-            "Copy Mode", expanded=config.section_expanded("copy_mode")
+            "Copy Mode",
+            expanded=config.section_expanded("copy_mode"),
+            accent_color="#6366f1",
         )
         self.copy_mode_selector = CopyModeSelector()
         self.copy_mode_selector.modeChanged.connect(self._on_any_change)
@@ -86,7 +90,9 @@ class ConfigWorkspace(QScrollArea):
 
         # 3. Transfer Options
         self.options_section = CollapsibleSection(
-            "Transfer Options", expanded=config.section_expanded("options")
+            "Transfer Options",
+            expanded=config.section_expanded("options"),
+            accent_color="#a855f7",
         )
         self._build_options_body()
         self.options_section.toggled.connect(lambda exp: self.sectionToggled.emit("options", exp))
@@ -94,7 +100,9 @@ class ConfigWorkspace(QScrollArea):
 
         # 4. Filters & Speed
         self.filters_section = CollapsibleSection(
-            "Filters & Speed", expanded=config.section_expanded("filters")
+            "Filters & Speed",
+            expanded=config.section_expanded("filters"),
+            accent_color="#f59e0b",
         )
         self._build_filters_body()
         self.filters_section.toggled.connect(lambda exp: self.sectionToggled.emit("filters", exp))
@@ -102,7 +110,9 @@ class ConfigWorkspace(QScrollArea):
 
         # 5. rsync Command
         self.command_section = CollapsibleSection(
-            "rsync Command", expanded=config.section_expanded("command")
+            "rsync Command",
+            expanded=config.section_expanded("command"),
+            accent_color="#10b981",
         )
         self.copy_cmd_btn = QPushButton("Copy")
         self.copy_cmd_btn.setObjectName("HeaderMiniBtn")

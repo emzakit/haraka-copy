@@ -26,12 +26,20 @@ from .collapsible import CollapsibleSection
 
 
 class MetricTile(QFrame):
-    """Compact metric card for sidebar telemetry."""
+    """Compact metric card with playful top accent tone for sidebar telemetry."""
 
-    def __init__(self, title: str, initial_value: str = "—", parent: Optional[QWidget] = None) -> None:
+    def __init__(
+        self,
+        title: str,
+        initial_value: str = "—",
+        tone: str = "",
+        parent: Optional[QWidget] = None,
+    ) -> None:
         super().__init__(parent)
         self.setObjectName("MetricTile")
-        self.setMinimumHeight(44)
+        if tone:
+            self.setProperty("tone", tone)
+        self.setMinimumHeight(46)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(9, 5, 9, 5)
         layout.setSpacing(1)
@@ -40,6 +48,8 @@ class MetricTile(QFrame):
         self._title.setObjectName("MetricLabel")
         self._value = QLabel(initial_value)
         self._value.setObjectName("MetricValue")
+        if tone:
+            self._value.setProperty("tone", tone)
 
         layout.addWidget(self._title)
         layout.addWidget(self._value)
@@ -73,7 +83,11 @@ class ActivitySidebar(QFrame):
         self._layout.setSpacing(10)
 
         # 1. Collapsible Transfer Progress section
-        self.progress_section = CollapsibleSection("Transfer Progress", expanded=progress_expanded)
+        self.progress_section = CollapsibleSection(
+            "Transfer Progress",
+            expanded=progress_expanded,
+            accent_color="#06b6d4",
+        )
         self.progress_section.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed)
         self.progress_section.set_summary("Ready")
         self.progress_section.toggled.connect(
@@ -83,7 +97,11 @@ class ActivitySidebar(QFrame):
         self._layout.addWidget(self.progress_section, stretch=0)
 
         # 2. Collapsible Transfer Log section
-        self.log_section = CollapsibleSection("Transfer Log", expanded=log_expanded)
+        self.log_section = CollapsibleSection(
+            "Transfer Log",
+            expanded=log_expanded,
+            accent_color="#8b5cf6",
+        )
         self.log_section.set_summary("Empty")
 
         self.clear_log_btn = QPushButton("Clear")
@@ -99,7 +117,9 @@ class ActivitySidebar(QFrame):
         self.log_view.setObjectName("MonoLog")
         self.log_view.setReadOnly(True)
         self.log_view.setMaximumBlockCount(4000)
-        self.log_view.setPlaceholderText("Transfer events and copied files appear here…")
+        self.log_view.setPlaceholderText(
+            "Waiting for liftoff… copied files & milestones will appear here."
+        )
         self.log_section.body_layout.setContentsMargins(8, 8, 8, 8)
         self.log_section.body_layout.addWidget(self.log_view, stretch=1)
 
@@ -121,7 +141,7 @@ class ActivitySidebar(QFrame):
         top_row.setSpacing(6)
         self.status_badge = QLabel("Ready")
         self.status_badge.setObjectName("StatusBadge")
-        self.status_text = QLabel("Ready to copy")
+        self.status_text = QLabel("Ready to zoom your files across")
         self.status_text.setObjectName("MutedHint")
         self.status_text.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         self.hero_pct_lbl = QLabel("0.0%")
@@ -163,17 +183,17 @@ class ActivitySidebar(QFrame):
         # 2-over-3 Balanced Metric Tile Grid (prevents truncation in ~360-440px sidebar)
         row1 = QHBoxLayout()
         row1.setSpacing(6)
-        self.tile_bytes = MetricTile("Transferred")
-        self.tile_speed = MetricTile("Speed")
+        self.tile_bytes = MetricTile("Transferred", tone="bytes")
+        self.tile_speed = MetricTile("Speed", tone="speed")
         row1.addWidget(self.tile_bytes, stretch=1)
         row1.addWidget(self.tile_speed, stretch=1)
         body.addLayout(row1)
 
         row2 = QHBoxLayout()
         row2.setSpacing(6)
-        self.tile_files = MetricTile("Files")
-        self.tile_elapsed = MetricTile("Elapsed")
-        self.tile_eta = MetricTile("ETA")
+        self.tile_files = MetricTile("Files", tone="files")
+        self.tile_elapsed = MetricTile("Elapsed", tone="elapsed")
+        self.tile_eta = MetricTile("ETA", tone="eta")
         row2.addWidget(self.tile_files, stretch=1)
         row2.addWidget(self.tile_elapsed, stretch=1)
         row2.addWidget(self.tile_eta, stretch=1)
