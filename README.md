@@ -7,6 +7,7 @@
 <p align="center">
   <strong>Because watching Finder say <em>"About 14 hours remaining"</em> builds character nobody asked for.</strong><br/>
   A colourful, pausable, <code>rsync</code>-powered folder copier for macOS built in Python &amp; PyQt6.
+  If you've used FastCopy on Windows, you'll get the idea.
 </p>
 
 <p align="center">
